@@ -1,0 +1,5 @@
+# 仅用于已安装的 1Panel 实例，与 compose.yaml 叠加使用。
+services:
+  party:
+    image: party-games-release:active
+    pull_policy: never

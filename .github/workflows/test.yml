@@ -15,9 +15,52 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: npm test
+      - run: bash -n scripts/deploy.sh
       - name: Verify Docker startup
         run: |
+          export APP_VERSION="$GITHUB_SHA"
           export STAGE_KEY="$(openssl rand -hex 16)"
           docker compose up --build --wait --wait-timeout 90
           curl -fsS http://127.0.0.1:3000/api/health
           curl -fsS http://127.0.0.1:3000/vendor/qrcode.js > /dev/null
+      - name: Export tested image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          set -eo pipefail
+          image="party-games-release:$GITHUB_SHA"
+          docker tag "$(docker compose images -q party)" "$image"
+          docker save "$image" | gzip -1 > party-linux-amd64.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: tested-image
+          path: party-linux-amd64.tar.gz
+          retention-days: 1
+          if-no-files-found: error
+
+  release:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: party-image-release
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-image
+      - name: Publish Docker image without deploying
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eo pipefail
+          head=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "main 已更新，跳过过期版本"
+            exit 0
+          fi
+          tag="party-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}-$GITHUB_SHA"
+          gh release create "$tag" party-linux-amd64.tar.gz --target "$GITHUB_SHA" \
+            --title "Party Games · ${GITHUB_SHA:0:8}" --latest \
+            --notes "Linux amd64 Docker 镜像，提交 $GITHUB_SHA。请在 1Panel 手动部署。"
