@@ -60,15 +60,50 @@ if not m or r["draft"] or r["prerelease"]: sys.exit("发布标签不符合要求
 name="party-linux-amd64.tar.gz"
 a=next(x for x in r["assets"] if x["name"]==name)
 if not re.fullmatch(r"sha256:[0-9a-f]{64}",a.get("digest") or ""): sys.exit("缺少 SHA256 校验值")
-print(m[1],a["digest"][7:],tag)
+print(m[1],a["digest"][7:],tag,a["size"])
 PY
-  read -r sha digest tag <"$tmp/asset"
+  read -r sha digest tag size <"$tmp/asset"
   echo "最新发布 $tag"
   if [[ "$mode" == deploy && "$before" == "$sha" ]]; then echo '已经是最新版本，无需重启'; exit 0; fi
   target="party-games-release:$sha"
-  "${download[@]}" "https://github.com/$repo/releases/download/$tag/party-linux-amd64.tar.gz" -o "$tmp/image.gz"
-  echo "$digest  $tmp/image.gz" | sha256sum --check
-  docker load -i "$tmp/image.gz"
+  url="https://github.com/$repo/releases/download/$tag/party-linux-amd64.tar.gz"
+  cache=.last-release.tar.gz
+  if ! echo "$digest  $cache" | sha256sum --check --status 2>/dev/null; then
+    python3 - "$url" "$size" "$tmp/image.gz" <<'PY'
+import concurrent.futures as futures
+import os, subprocess, sys, time
+url, length, path = sys.argv[1:]
+size = int(length)
+if not 0 < size <= 512 * 1024**2:
+    sys.exit("镜像大小异常")
+# 只获取一次 GitHub 签名跳转地址，分片均使用 HTTPS，避免重复访问 API。
+curl = ["curl", "-fsS", "--proto", "=https", "--connect-timeout", "10"]
+location = subprocess.check_output(curl + ["--max-time","30","-o","/dev/null","-w","%{redirect_url}",url]).decode()
+if not location.startswith("https://release-assets.githubusercontent.com/"):
+    sys.exit("镜像下载地址异常")
+chunk = 512 * 1024
+offsets = range(0, size, chunk)
+def part(start):
+    end = min(start + chunk, size) - 1
+    for attempt in range(4):
+        result = subprocess.run(curl + ["--max-time","75","-r",f"{start}-{end}",location],
+                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        if result.returncode == 0 and len(result.stdout) == end-start+1:
+            os.pwrite(out.fileno(), result.stdout, start)
+            return
+        time.sleep(1 + attempt)
+    raise RuntimeError(f"下载失败，分片起点 {start}")
+with open(path,"wb") as out, futures.ThreadPoolExecutor(max_workers=16) as pool:
+    jobs = [pool.submit(part, start) for start in offsets]
+    for count, job in enumerate(futures.as_completed(jobs), 1):
+        job.result()
+        if count % 16 == 0 or count == len(jobs):
+            print(f"镜像下载 {count}/{len(jobs)}", flush=True)
+PY
+    echo "$digest  $tmp/image.gz" | sha256sum --check
+    mv -f "$tmp/image.gz" "$cache"
+  fi
+  docker load -i "$cache"
 fi
 # 用临时口令和独立文件系统预检，禁止访问现场数据。
 probe=$(docker run -d --network none -e STAGE_KEY="$(openssl rand -hex 16)" "$target")
