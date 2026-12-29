@@ -17,18 +17,21 @@ jobs:
       - run: npm test
       - run: bash -n scripts/deploy.sh
       - name: Verify Docker startup
+        id: verify
         run: |
           export APP_VERSION="$GITHUB_SHA"
           export STAGE_KEY="$(openssl rand -hex 16)"
           docker compose up --build --wait --wait-timeout 90
           curl -fsS http://127.0.0.1:3000/api/health
           curl -fsS http://127.0.0.1:3000/vendor/qrcode.js > /dev/null
+          image_id=$(docker inspect -f '{{.Image}}' "$(docker compose ps -q party)")
+          echo "image_id=$image_id" >> "$GITHUB_OUTPUT"
       - name: Export tested image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           set -eo pipefail
           image="party-games-release:$GITHUB_SHA"
-          docker tag "$(docker compose images -q party)" "$image"
+          docker tag "${{ steps.verify.outputs.image_id }}" "$image"
           docker save "$image" | gzip -1 > party-linux-amd64.tar.gz
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
