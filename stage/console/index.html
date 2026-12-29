@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>年会游戏控制台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237d1116'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='%23ffd45e'%3E%E6%8E%A7%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/shared/console.css?v=8" />
+</head>
+<body>
+<header><div class="row wrap">
+  <h1>年会游戏主持台</h1><span id="connection" role="status">连接中</span>
+  <a id="hall" href="/party/" target="_blank">游戏大厅 ↗</a>
+  <a id="phone" target="_blank">手机端 ↗</a>
+  <a id="bigScreen" href="/party/screen/" target="_blank">大屏 ↗</a>
+  <button id="rehearse" class="btn">进入彩排</button>
+  <button id="access" class="btn">口令设置</button>
+</div></header>
+<main class="wrap">
+  <div id="modeNotice" hidden>彩排中 · 模拟数据与正式场隔离，请打开上方「彩排大屏」。重置后自动重新报名。</div>
+  <div id="switch" aria-label="切换游戏"></div>
+  <div id="stageMsg" role="status"></div>
+  <div id="panel" hidden>
+    <nav class="tabs row">
+      <button data-tab="ctl" class="on">现场控制</button>
+      <button data-tab="roster">人员库 <span id="rosterCount">—</span></button>
+      <button data-tab="prize">奖品库 <span id="prizeCount">—</span></button>
+      <button data-tab="q" hidden>题库 <span id="questionsCount">—</span></button>
+      <button data-tab="check">开场检查</button>
+      <button data-tab="center">获奖中心</button>
+      <span id="dataMsg" role="status"></span>
+    </nav>
+    <section class="tab on" id="tab-ctl">
+      <div class="card live">
+        <div class="row"><h2 id="title"></h2><span id="phase">同步中</span><span id="clock"></span></div>
+        <div id="state"></div>
+        <progress id="progress" aria-label="入场率" hidden></progress>
+        <div class="actions">
+          <div><strong>主持提示</strong><p id="cue"></p><span class="msg" id="ctlMsg" role="status"></span></div>
+          <div class="row" id="buttons">
+            <button class="btn primary" id="act-start">开始游戏</button>
+            <button class="btn primary" id="act-resume">恢复比赛</button>
+            <button class="btn primary" id="act-drawStart">开始抽奖</button>
+            <button class="btn primary" id="act-drawStop">停！揭晓</button>
+            <button class="btn" id="act-drawCancel">取消滚动</button>
+            <button class="btn" id="skipReveal" hidden>跳过动画</button>
+            <button class="btn primary" id="download">导出本场获奖名单</button>
+          </div>
+        </div>
+      </div>
+      <div class="row foot"><span id="rule"></span>
+        <details id="more"><summary>更多操作</summary>
+          <button class="btn" id="act-next">立即结算</button>
+          <button class="btn" id="act-skip">立即揭晓</button>
+          <button class="btn danger" id="act-reset">重置本场</button>
+        </details>
+      </div>
+    </section>
+    <section class="tab" id="tab-check">
+      <div class="card">
+        <div class="row spread"><h2>开场检查</h2><button class="btn" id="refreshChecks">重新检查</button></div>
+        <p id="checksMsg" class="msg" role="status"></p>
+        <div id="checks"></div>
+        <div class="row">
+          <label>大屏获奖名单
+            <select id="displayMode">
+              <option value="name">姓名</option><option value="dept">姓名和部门</option>
+              <option value="suffix">姓名和工号后四位</option><option value="masked">脱敏姓名</option>
+            </select>
+          </label>
+          <button class="btn" id="saveDisplay">应用到大屏</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>应急查询</h2>
+        <form id="lookupForm" class="row"><input type="search" id="lookupCode" placeholder="输入完整工号" required aria-label="查询工号"><button class="btn">查四场记录</button></form>
+        <div id="lookupResult" role="status"></div>
+      </div>
+      <details class="card"><summary>最近操作 · 本次服务启动以来</summary><ol id="recent"></ol></details>
+    </section>
+    <section class="tab" id="tab-center">
+      <div class="card">
+        <div class="row spread"><h2>获奖中心</h2>
+          <div class="row"><button class="btn" id="refreshWinners">刷新</button><button class="btn primary" id="allCsv" disabled>导出全部 CSV</button></div>
+        </div>
+        <p id="centerMsg" class="msg" role="status"></p>
+        <div id="summaryCounts"></div>
+        <details><summary>按奖品统计</summary><div id="prizeStats"></div></details>
+        <div class="row tools">
+          <input id="winnerFilter" type="search" placeholder="搜索工号、姓名、部门或奖品" aria-label="搜索获奖名单">
+          <select id="gameFilter" aria-label="筛选游戏"><option value="">全部游戏</option></select>
+          <select id="claimFilter" aria-label="领取状态"><option value="">全部状态</option><option value="no">待领取</option><option value="yes">已领取</option></select>
+          <span id="winnerPage"></span><button class="btn" id="winnerPrev">上一页</button><button class="btn" id="winnerNext">下一页</button>
+        </div>
+        <div id="winners"></div>
+      </div>
+    </section>
+  <section class="tab" id="tab-roster">
+    <div class="scope">人员库 · 四场共享</div>
+    <details class="card">
+      <summary>添加或更新人员</summary>
+      <div class="row">
+        <label class="f">工号<input type="text" id="rCode" placeholder="A001" /></label>
+        <label class="f">姓名<input type="text" id="rName" placeholder="张三" /></label>
+        <label class="f">部门 / 桌号<input type="text" id="rDept" placeholder="研发部" /></label>
+        <button class="btn primary" id="rosterAdd">保存</button>
+      </div>
+      <p class="msg">导入了名单后：只有名单里的工号能入场，手机端只填工号、姓名和部门自动带出。名单为空时，仍需输入工号，以工号代替姓名。</p>
+      <div class="row"><span class="msg" id="rosterMsg"></span></div>
+    </details>
+    <details class="card">
+      <summary>批量导入名单</summary>
+      <div class="tmpl">模板下载：<a href="templates/roster.csv" download>人员库模板.csv</a></div>
+      <div class="row"><textarea id="rosterText" placeholder="工号,姓名,部门&#10;A001,张三,研发部"></textarea></div>
+      <div class="row">
+        <label class="f">导入方式<select id="rosterMode">
+          <option value="replace">覆盖现有名单</option><option value="append">追加到现有名单</option>
+        </select></label>
+        <button class="btn" id="rosterImport">预览导入</button>
+      </div>
+      <p class="msg">逗号 / 中文逗号 / Tab 分隔都行；第一行表头会自动跳过；工号重复时后面的覆盖前面的。</p>
+    </details>
+    <div class="card">
+      <h2>共享名单 <span class="badge"><span id="rosterCount2">0</span> 人</span></h2>
+      <div class="row tools">
+        <input type="search" id="search" aria-label="搜索人员" placeholder="搜索工号、姓名或部门" />
+        <select id="size" aria-label="每页人数"><option value="20">20 人 / 页</option><option value="50">50 人 / 页</option></select>
+        <span id="pageInfo"></span><button class="btn" id="prev">上一页</button><button class="btn" id="next">下一页</button>
+      </div>
+      <div class="table-wrap"><table class="list">
+        <thead><tr><th>工号</th><th>姓名</th><th>部门 / 桌号</th><th>操作</th></tr></thead>
+        <tbody id="rosterList"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-prize">
+    <div class="scope">奖品库 · 仅当前游戏</div>
+    <details class="card">
+      <summary>手动添加奖品</summary>
+      <div class="row">
+        <label class="f">奖项<select id="pTier"></select></label>
+        <label class="f" style="min-width:240px">奖品名<input type="text" id="pName" placeholder="VITURE Pro2XR/AR 智能眼镜" /></label>
+        <label class="f">数量<input type="number" id="pCount" value="1" min="1" max="999" style="width:90px" /></label>
+        <button class="btn primary" id="prizeAdd">添加</button>
+      </div>
+      <p class="msg"><span id="podiumTip">前三名各取首件，</span>参与奖按数量累加。未配置的奖项使用默认奖品。</p>
+      <div class="row"><span class="msg" id="prizeMsg"></span></div>
+    </details>
+    <details class="card">
+      <summary>批量导入奖品</summary>
+      <div class="tmpl">模板下载：<a href="templates/prizes.csv" download>奖品库模板.csv</a></div>
+      <div class="row"><textarea id="prizeText" placeholder="奖项,奖品名,数量&#10;参与奖,鼠标,3"></textarea></div>
+      <div class="row">
+        <label class="f">导入方式<select id="prizeMode">
+          <option value="replace">覆盖现有奖品库</option><option value="append">追加到现有奖品库</option>
+        </select></label>
+        <button class="btn" id="prizeImport">预览导入</button>
+      </div>
+      <p class="msg">同奖项可以写多行（会累加）；没配的奖项用游戏内置的默认奖品。</p>
+    </details>
+    <div class="card">
+      <h2>当前奖品库 <span class="badge"><span id="prizeCount2">0</span> 件</span></h2>
+      <div class="table-wrap"><table class="list">
+        <thead><tr><th>奖项</th><th>奖品名</th><th>数量</th><th>操作</th></tr></thead>
+        <tbody id="prizeList"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-q" hidden>
+    <div class="scope">题库 · 仅芯动三关</div>
+    <details class="card">
+      <summary>手动添加题目</summary>
+      <div class="row">
+        <label class="f">关卡<select id="qPart">
+          <option value="0">研发关</option><option value="1">销售关</option><option value="2">战略关</option>
+        </select></label>
+        <label class="f" style="flex:1;min-width:280px">题目<input type="text" id="qText" placeholder="题干" /></label>
+      </div>
+      <div class="row">
+        <label class="f">A<input type="text" id="qA" /></label>
+        <label class="f">B<input type="text" id="qB" /></label>
+        <label class="f">C<input type="text" id="qC" /></label>
+        <label class="f">D<input type="text" id="qD" /></label>
+        <label class="f">正确答案<select id="qAns">
+          <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
+        </select></label>
+        <button class="btn primary" id="qAdd">添加题目</button>
+      </div>
+      <div class="row"><span class="msg" id="qMsg"></span></div>
+    </details>
+    <details class="card">
+      <summary>批量导入题目</summary>
+      <div class="tmpl">模板下载：<a href="templates/questions.csv" download>题库模板.csv</a></div>
+      <div class="row"><textarea id="qText2" placeholder="关卡,题目,A,B,C,D,正确答案&#10;研发,题干,选项A,选项B,选项C,选项D,B"></textarea></div>
+      <div class="row">
+        <label class="f">导入方式<select id="qMode"><option value="replace">覆盖现有题库</option><option value="append">追加到现有题库</option></select></label>
+        <button class="btn" id="qImport">预览导入</button>
+      </div>
+      <p class="msg">关卡可填 研发 / 销售 / 战略 或 1 / 2 / 3；答案填 A–D。题库为空时游戏用内置的 6 道题。</p>
+    </details>
+    <div class="card">
+      <h2>题库 <span class="badge" id="qCount">0</span></h2>
+      <div class="table-wrap"><table class="list">
+        <thead><tr><th>关卡</th><th>题目</th><th>答案</th><th>操作</th></tr></thead>
+        <tbody id="qList"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  </div>
+</main>
+<dialog id="demoDialog">
+  <form method="dialog">
+    <h2>进入独立彩排</h2>
+    <p>四场使用模拟人员、默认奖品和内置题目。比赛时间缩短，模拟玩家自动参与。正式大厅和正式大屏保持不变。</p>
+    <label class="row">模拟人数<select id="demoSize"><option>50</option><option>100</option><option>300</option></select></label>
+    <p class="msg">已有彩排时会继续该场。退出后清除本次彩排数据。</p>
+    <div class="row"><button class="btn" value="cancel" autofocus>取消</button><button class="btn primary" value="enter">进入彩排</button></div>
+  </form>
+</dialog>
+<dialog id="beforeReset">
+  <form method="dialog">
+    <h2>先保存本场获奖名单</h2>
+    <p>本页尚未导出名单。重置后名单将归档到获奖中心，成绩无法恢复。</p>
+    <div class="row">
+      <button class="btn" value="cancel" autofocus>取消</button>
+      <button class="btn danger" value="continue">已另存，继续确认</button>
+      <button class="btn primary" value="export">导出名单</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="keys">
+  <form method="dialog">
+    <h2>口令设置</h2>
+    <label class="f">主持台口令<input type="password" id="key" autocomplete="off"></label>
+    <label class="f"><span id="overrideLabel">本场独立口令</span><input type="password" id="override" placeholder="留空沿用主持台口令" autocomplete="off"></label>
+    <label><input type="checkbox" id="showKey">显示口令</label>
+    <div class="row"><button class="btn primary" value="save">保存</button><button class="btn" value="cancel">取消</button></div>
+  </form>
+</dialog>
+<dialog id="confirmGame">
+  <form method="dialog">
+    <h2 id="switchTitle"></h2><p>将同步切换大屏和大厅，未保存的表单内容会丢失。</p>
+    <div class="row"><button class="btn" value="cancel" autofocus>取消</button><button class="btn primary" value="switch">确认切换</button></div>
+  </form>
+</dialog>
+<script src="/shared/award-rules.js?v=2"></script>
+<script src="/shared/venue-mode.js?v=1"></script>
+<script src="/shared/console.js?v=8"></script>
+<script src="/party/stage/console/operations.js?v=1"></script>
+<script src="/party/stage/console/console.js?v=8"></script>
+</body>
+</html>

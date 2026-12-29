@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>摇一摇 · 大屏</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237d1116'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='%23ffd45e'%3E%E6%91%87%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/party/game/shake/screen/screen.css?v=2" />
+<link rel="stylesheet" href="/shared/venue.css?v=2" />
+<link rel="stylesheet" href="/party/stage/screen/rules.css?v=10" />
+<link rel="stylesheet" href="/shared/screen-draw.css?v=10" />
+</head>
+<body data-game="shake">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="stage">
+  <header class="top">
+    <div class="brand">
+      <h1>摇一摇</h1>
+    </div>
+    <div class="clock">
+      <div class="round" id="roundNo">等待开始</div>
+      <div class="count" id="count">—</div>
+    </div>
+    <div class="nums">
+      <div><span class="k">入场</span><b id="joined">0</b></div>
+      <div><span class="k">在摇</span><b id="shaking">0</b></div>
+      <div><span class="k">总次数</span><b id="total">0</b></div>
+    </div>
+  </header>
+
+  <section class="mid">
+
+    <!-- 进行中 -->
+    <div class="playbox hide" id="playBox">
+      <div class="bigword">开始摇！</div>
+      <div class="totalwrap"><b id="totalBig">0</b><span>次</span></div>
+      <div class="barwrap"><i id="bar"></i></div>
+    </div>
+
+    <!-- 结束 -->
+    <div class="ended hide" id="endedBox">
+      <div class="endedTitle">时间到！</div>
+      <div class="endedSub" id="endedSub"></div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="panel board">
+      <h2>排行榜 <small>摇动次数</small></h2>
+      <ol id="topList"></ol>
+    </div>
+    <div class="panel hist">
+      <h2>摇一摇</h2>
+      <div class="rules"><p>轻摇或连点 · <span class="duration">30 秒</span></p></div>
+    </div>
+  </section>
+</div>
+
+<script src="/shared/venue-mode.js?v=1"></script>
+<script src="/shared/award-rules.js?v=10"></script>
+<script src="/shared/screen-draw.js?v=10"></script>
+<script src="/vendor/qrcode.js"></script>
+<script src="/party/stage/screen/rules.js?v=11"></script>
+<script src="/party/game/shake/screen/screen.js?v=10"></script>
+<script src="/shared/screen-audio.js?v=10"></script>
+<script src="/shared/fullscreen.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -150 300 300" fill="none" stroke="#ffdc94">
+ <defs>
+  <linearGradient id="silk" x2="0" y2="1"><stop stop-color="#ff9954"/><stop offset=".45" stop-color="#e43922"/><stop offset="1" stop-color="#9e081b"/></linearGradient>
+  <g id="petal">
+   <path d="M0 0Q-42-105 0-126Q42-105 0 0" fill="url(#silk)"/>
+   <path d="M0-34Q-21-97 0-116Q21-97 0-34M0-45V-116" stroke-width=".7"/>
+   <circle cy="-135" r="2.5" fill="#ffdf9c"/>
+   <path d="M0-141V-148M-4-138L-8-142M4-138L8-142"/>
+  </g>
+  <g id="group"><use href="#petal"/><use href="#petal" transform="rotate(22.5)"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(67.5)"/></g>
+  <g id="flower"><use href="#group"/><use href="#group" transform="rotate(90)"/><use href="#group" transform="rotate(180)"/><use href="#group" transform="rotate(270)"/></g>
+ </defs>
+ <circle r="128" stroke-dasharray="1 4"/><use href="#flower"/><use href="#flower" transform="scale(.65) rotate(11.25)"/>
+ <circle r="36" fill="#a61a1a"/><circle r="32" stroke-dasharray="1 3" stroke-width="3"/>
+ <path d="M0-29Q2-3 29 0Q2 3 0 29Q-2 3-29 0Q-2-3 0-29" fill="#ffdf9c"/>
+</svg>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>三分之二平均数 · 大屏</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237d1116'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='%23ffd45e'%3E%C2%BD%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/party/game/avg23/screen/screen.css?v=2" />
+<link rel="stylesheet" href="/shared/venue.css?v=2" />
+<link rel="stylesheet" href="/party/stage/screen/rules.css?v=10" />
+<link rel="stylesheet" href="/shared/screen-draw.css?v=10" />
+</head>
+<body data-game="avg23">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="stage">
+  <header class="top">
+    <div class="brand">
+      <h1>三分之二平均数</h1>
+    </div>
+    <div class="clock">
+      <div class="round" id="roundNo">等待开始</div>
+      <div class="count" id="count">—</div>
+    </div>
+    <div class="nums">
+      <div><span class="k">入场</span><b id="joined">0</b></div>
+      <div><span class="k">已提交</span><b id="submitted">0</b></div>
+      <div><span class="k">轮次</span><b id="rno">—</b></div>
+    </div>
+  </header>
+
+  <section class="mid">
+
+    <!-- 提交阶段 -->
+    <div class="submitbox hide" id="submitBox">
+      <div class="bigword">提交中</div>
+      <div class="subcount"><b id="subBig">0</b><span>人已提交</span></div>
+    </div>
+
+    <!-- 揭晓阶段 -->
+    <div class="revealbox hide" id="revealBox">
+      <div class="chartwrap">
+        <div class="chart" id="chart"></div>
+        <div class="axis" id="axis"></div>
+        <div class="targetline hide" id="targetLine"><span id="targetLab">目标</span></div>
+      </div>
+      <div class="figures">
+        <div class="fig"><span>全场平均数</span><b id="avgBig">—</b></div>
+        <div class="fig target"><span>目标值（×2/3）</span><b id="targetBig">—</b></div>
+        <div class="fig"><span>提交人数</span><b id="subCount">—</b></div>
+      </div>
+      <div class="toplist">
+        <h2>本轮前 5</h2>
+        <ol id="roundTop"></ol>
+      </div>
+    </div>
+
+    <!-- 结束 -->
+    <div class="ended hide" id="endedBox">
+      <div class="endedTitle">4 轮结束</div>
+      <div class="endedSub" id="endedSub"></div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="panel board">
+      <h2>积分榜 <small>积分 · 提交率</small></h2>
+      <ol id="standings"></ol>
+    </div>
+    <div class="panel hist">
+      <h2>每轮结果</h2>
+      <div id="roundHist" class="roundhist"></div>
+    </div>
+  </section>
+</div>
+
+<script src="/shared/venue-mode.js?v=1"></script>
+<script src="/shared/award-rules.js?v=10"></script>
+<script src="/shared/screen-draw.js?v=10"></script>
+<script src="/vendor/qrcode.js"></script>
+<script src="/party/stage/screen/rules.js?v=11"></script>
+<script src="/party/game/avg23/screen/screen.js?v=10"></script>
+<script src="/shared/screen-audio.js?v=10"></script>
+<script src="/shared/fullscreen.js"></script>
+</body>
+</html>

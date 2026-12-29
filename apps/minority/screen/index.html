@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>少数派生存 · 大屏</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237d1116'/%3E%3Ccircle cx='5' cy='8' r='2.4' fill='%23ffd45e'/%3E%3Ccircle cx='11' cy='8' r='2.4' fill='%233fd6a4'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/party/game/minority/screen/screen.css?v=2" />
+<link rel="stylesheet" href="/shared/venue.css?v=2" />
+<link rel="stylesheet" href="/party/stage/screen/rules.css?v=10" />
+<link rel="stylesheet" href="/shared/screen-draw.css?v=10" />
+</head>
+<body data-game="minority">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="stage">
+  <header class="top">
+    <div class="brand">
+      <h1>少数派生存</h1>
+    </div>
+    <div class="clock">
+      <div class="round" id="roundNo">等待开始</div>
+      <div class="count" id="count">—</div>
+    </div>
+    <div class="nums">
+      <div><span class="k">入场</span><b id="joined">0</b></div>
+      <div><span class="k">存活</span><b id="alive">0</b></div>
+      <div><span class="k">已投</span><b id="voted">0</b></div>
+    </div>
+  </header>
+
+  <section class="mid">
+    <div class="side a" id="sideA">
+      <div class="letter">A</div>
+      <div class="label" id="labelA">—</div>
+      <div class="votes" id="votesA"></div>
+      <div class="bar"><i id="barA"></i></div>
+      <div class="badge" id="badgeA"></div>
+    </div>
+
+    <div class="center">
+      <div class="hint" id="centerHint"></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="subinfo" id="subinfo"></div>
+    </div>
+
+    <div class="side b" id="sideB">
+      <div class="letter">B</div>
+      <div class="label" id="labelB">—</div>
+      <div class="votes" id="votesB"></div>
+      <div class="bar"><i id="barB"></i></div>
+      <div class="badge" id="badgeB"></div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="board">
+      <h2>积分榜 <small>积分 · 命数 · 投票率</small></h2>
+      <ol id="topList"></ol>
+    </div>
+    <div class="history">
+      <h2>命数分布</h2>
+      <div id="lives" class="lives"></div>
+      <h2 style="margin-top:0.6vh">历史分布</h2>
+      <div id="hist" class="hist"></div>
+    </div>
+  </section>
+</div>
+<script src="/shared/venue-mode.js?v=1"></script>
+<script src="/shared/award-rules.js?v=10"></script>
+<script src="/shared/screen-draw.js?v=10"></script>
+<script src="/vendor/qrcode.js"></script>
+<script src="/party/stage/screen/rules.js?v=11"></script>
+<script src="/party/game/minority/screen/screen.js?v=10"></script>
+<script src="/shared/screen-audio.js?v=10"></script>
+<script src="/shared/fullscreen.js"></script>
+</body>
+</html>

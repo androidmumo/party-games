@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8f1120">
+<title>新春年会 · 游戏大厅</title>
+<link rel="icon" href="/shared/ram.svg">
+<link rel="stylesheet" href="/shared/guest.css?v=5">
+</head>
+<body class="lobby">
+<main class="wrap">
+<header class="mast">2027　羊年大吉 <span>游戏大厅</span></header>
+<article class="ticket">
+  <div class="cover">
+    <div id="phase" role="status">连接中</div>
+    <h1 id="title">年会游戏</h1>
+    <p id="rule"></p>
+  </div>
+  <form id="entry">
+    <details id="identity" open>
+      <summary><b id="who">入场信息</b><small>修改</small></summary>
+      <label class="field"><span>工号</span><input id="code" maxlength="16" placeholder="输入工号" autocomplete="off"></label>
+    </details>
+    <p id="message" role="alert"></p>
+    <button id="partyNext" class="primary" disabled>正在连接…</button>
+    <p id="status"></p>
+  </form>
+  <details class="gifts" id="gifts" hidden>
+    <summary>本场奖品 <b id="quantity"></b></summary>
+    <ul id="prizes"></ul>
+    <p id="awardRule"></p>
+  </details>
+</article>
+<p class="footnote">游戏中奖不影响年会其他环节抽奖</p>
+</main>
+<script src="/shared/award-rules.js?v=2"></script>
+<script src="/shared/party.js?v=8"></script>
+</body></html>

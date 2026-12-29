@@ -1,0 +1,230 @@
+/* 红金抽奖舞台，与四款游戏共用。 */
+.awardModal {
+  --draw-cream: #fff2d9;
+  --draw-gold: #ffda90;
+  --draw-line: #ffcf7b65;
+  --draw-serif: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  display: grid;
+  place-items: center;
+  padding: 3.2vh 3vw;
+  background: #24050bd9;
+  color: var(--draw-cream);
+}
+.awardModal.hide, .awardModal [hidden], .awardReopen.hide { display: none; }
+
+.awardInner {
+  position: relative;
+  isolation: isolate;
+  width: min(91vw, 172vh);
+  max-height: 93vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 2vh 2.6vw 2.3vh;
+  border: 1px solid #ffcf7baa;
+  border-radius: 2.6vh;
+  background:
+    radial-gradient(ellipse at 50% -15%, #b43937 0%, transparent 65%),
+    linear-gradient(150deg, #671522, #3f0d19 64%, #661725);
+  box-shadow: inset 0 0 0 .65vh #ffd68f18, 0 2vh 9vh #1f0308a0;
+}
+.awardInner::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: url("/shared/bloom.svg") -15vh -27vh / 64vh no-repeat,
+    url("/shared/bloom.svg") calc(100% + 14vh) calc(100% + 24vh) / 62vh no-repeat;
+  opacity: .24;
+}
+
+.awardClose, .awardReopen {
+  border: 1px solid #f9d28388;
+  border-radius: 999px;
+  padding: .75em 1.1em;
+  color: #ffdf9d;
+  background: #5a1422;
+  font: 700 max(14px, 1.7vh)/1 system-ui, "PingFang SC", sans-serif;
+  cursor: pointer;
+}
+.awardClose:hover, .awardReopen:hover { background: #93312c; }
+.awardClose:focus-visible, .awardReopen:focus-visible { outline: 2px solid #fff4d3; outline-offset: 4px; }
+.awardClose { position: absolute; top: 2.5vh; right: 2.1vw; z-index: 1; }
+.awardReopen { position: fixed; z-index: 22; right: 1.3vw; bottom: 6vh; }
+
+.awardHead { display: grid; justify-items: center; margin-bottom: 1.7vh; text-align: center; }
+.awardEmblem {
+  width: 5.5vh;
+  height: 5.5vh;
+  margin-bottom: .7vh;
+  filter: drop-shadow(0 .6vh 1vh #3d0810a6);
+}
+#awardTitle {
+  margin: 0;
+  font: 900 min(7.6vh, 7vw)/1.05 var(--draw-serif);
+  letter-spacing: .08em;
+  color: #fff1c9;
+  text-shadow: 0 .42vh #7d2529;
+}
+#awardSummary { margin: .6vh 0 0; color: var(--draw-gold); font-size: 2.15vh; font-weight: 650; }
+
+.awardModal[data-mode="rolling"] .awardInner { width: min(82vw, 145vh); padding: 5vh 4.5vw; }
+.awardModal[data-mode="rolling"] .awardEmblem { width: 9vh; height: 9vh; margin-bottom: 1.2vh; }
+.awardModal[data-mode="rolling"] #awardTitle { font-size: min(10vh, 9vw); }
+.awardModal[data-mode="rolling"] .awardHead { margin-bottom: 4vh; }
+
+.awardReel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5vw;
+  min-height: 22vh;
+  padding: 2.5vh 3vw;
+  text-align: center;
+  border: 1px solid #fff3cf;
+  border-radius: 2.5vh;
+  background: radial-gradient(ellipse at 52% 24%, #fff2c7, #ffda8e 62%, #e9aa52);
+  box-shadow: inset 0 0 0 .75vh #bc6b3573, 0 1vh 4vh #1f060a91;
+  color: #76212a;
+}
+.awardReel::before, .awardReel::after {
+  content: "✦";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a24735;
+  font-size: 3vh;
+}
+.awardReel::before { left: 1vw; }
+.awardReel::after { right: 1vw; }
+.awardReel span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: min(3.8vh, 2.3vw);
+  color: #7b392e;
+}
+#awardRollName {
+  display: block;
+  min-width: 0;
+  font: 900 min(9vh, 7vw)/1.12 var(--draw-serif);
+  overflow-wrap: anywhere;
+}
+#awardRollName.long { font-size: min(5.8vh, 5vw); }
+#awardRollRule { text-align: center; color: #ffdbac; margin: 3vh 0 0; font-size: max(14px, 2vh); }
+
+.awardPodium, .awardParty ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15vh 1vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.awardCard {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  padding: .8vh 1vw;
+  border: 1px solid var(--draw-line);
+  border-radius: 1.3vh;
+  background: linear-gradient(115deg, #7c2130, #541526);
+  overflow-wrap: anywhere;
+}
+.awardCard strong { font-size: max(19px, 3vh); line-height: 1.12; }
+.awardMeta { color: #ffddbc; font-size: max(12px, 1.45vh); margin-top: .36vh; line-height: 1.22; }
+.awardPrize { color: var(--draw-gold); margin: .55vh 0 0; font-size: max(13px, 1.8vh); line-height: 1.22; }
+
+.awardPodium .awardCard {
+  position: relative;
+  justify-items: center;
+  align-content: start;
+  padding: 1.25vh 1vw 1.5vh;
+  border: 1px solid #fff1ca;
+  text-align: center;
+  background: linear-gradient(145deg, #fff1d3, #efc390);
+  box-shadow: inset 0 0 0 .38vh #82442c28;
+  color: #631925;
+}
+.awardPodium .awardCard.first { background: linear-gradient(145deg, #fff2bc, #efb650); }
+.awardPodium .awardCard.second { background: linear-gradient(145deg, #fff6eb, #e3c9bb); }
+.awardPodium .awardCard.third { background: linear-gradient(145deg, #ffead0, #e8aa80); }
+.awardPodium .awardCard strong { font-size: max(22px, 4vh); }
+.awardPodium .awardMeta, .awardPodium .awardPrize { color: #6d3130; }
+.awardPodium .awardPrize { font-weight: 700; }
+.awardTier {
+  padding: .27em .9em;
+  margin-bottom: .7vh;
+  border: 1px solid #7626385c;
+  border-radius: 99px;
+  color: #6f1d27;
+  font-size: max(14px, 1.9vh);
+  font-weight: 800;
+}
+
+.awardParty { margin-top: 1.7vh; }
+.awardParty h3 {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  margin: 0 0 .9vh;
+  color: var(--draw-gold);
+  font-size: max(18px, 2.65vh);
+  font-weight: 800;
+}
+.awardParty h3::after { flex: 1; border-bottom: 1px solid var(--draw-line); content: ""; }
+.awardParty h3 span { color: #f6c69d; font-size: .66em; font-weight: 600; }
+.awardShortfall { margin: 1.2vh 0 0; color: #ffcfac; font-size: max(13px, 1.7vh); }
+
+.awardAnimate .awardCard { animation: winner-in .42s ease-out calc(var(--entry) * 65ms) both; }
+@keyframes winner-in {
+  from { opacity: 0; translate: 0 1vh; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.awardConfetti { position: fixed; inset: 0; pointer-events: none; }
+.awardConfetti i {
+  position: absolute;
+  top: -3vh;
+  left: var(--x);
+  width: .62vh;
+  height: 1.75vh;
+  border-radius: .2vh;
+  background: #ffd675;
+  opacity: 0;
+  animation: award-fall calc(1.65s + var(--fall) * .11s) ease-in calc(var(--fall) * .09s) both;
+}
+.awardConfetti i:nth-child(3n) { background: #ff897a; }
+.awardConfetti i:nth-child(4n) { background: #fff3d2; }
+@keyframes award-fall {
+  0% { opacity: 0; transform: translateY(0) rotate(0); }
+  12% { opacity: .85; }
+  73% { opacity: .8; }
+  100% { opacity: 0; transform: translate(3vw, 96vh) rotate(var(--turn)); }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .awardInner, .awardModal[data-mode="rolling"] .awardInner { width: 100%; padding: 2vh 4vw; }
+  .awardPodium, .awardParty ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .awardCard { padding: 9px; }
+  .awardPodium .first { grid-column: 1 / -1; }
+  .awardReel { grid-template-columns: minmax(0, 1fr); min-height: 15vh; }
+  .awardReel span { display: none; }
+  #awardRollName { font-size: min(9vh, 12vw); }
+  #awardRollName.long { font-size: min(5.5vh, 6.4vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .awardAnimate .awardCard, .awardConfetti i { animation: none; }
+}
+.awardModal[data-mode=presenting] .awardInner {padding:5vh 4vw; text-align:center}
+.awardModal[data-mode=presenting] .awardHead h2 {font-size:7vh}
+.awardModal[data-mode=presenting] .awardPodium {grid-template-columns:minmax(0,1fr);max-width:90vh;margin:3vh auto}
+.awardModal[data-mode=presenting] .awardPodium .awardCard {min-height:30vh;justify-content:center}
+.awardModal[data-mode=presenting] .awardPodium strong {font-size:8vh}
+.awardModal[data-mode=presenting] .awardPodium .awardPrize {font-size:4vh}
+.awardModal[data-mode=presenting] :is(.awardTier,.awardParty h3) {display:none}

@@ -1,0 +1,134 @@
+/* ==========================================================================
+   节日背景层（手机端 + 大屏共用）—— 羊年主题
+   元素：金色光晕 · 顶部回纹金边 · 底部祥云 · 零星元宝铜钱 · 飘金粉 · 灯笼串 · 羊年斗方 · 烟花
+   全部是 CSS / 内联 SVG，不发任何额外请求；装饰层 pointer-events: none，不挡操作
+   ========================================================================== */
+
+/* 关键：让 body 自己成为层叠上下文 —— 这样 z-index:-1 的装饰层会画在 body 背景之上、内容之下
+   （否则 body 有背景时，负 z-index 的东西会被 body 背景盖住，手机端就看不见灯笼/金粉） */
+body { position: relative; z-index: 0; }
+
+/* ---------- 底纹：回纹金边 + 祥云 + 元宝铜钱 + 金色光晕 ---------- */
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='20' viewBox='0 0 48 20'%3E%3Cg fill='none' stroke='%23ffd45e' stroke-opacity='0.6' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M2 18 v-13 h13 v8 h-7 v-4 h3'/%3E%3Cpath d='M26 18 v-13 h13 v8 h-7 v-4 h3'/%3E%3C/g%3E%3C/svg%3E") top center / auto 2.2vh repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='80' viewBox='0 0 220 80'%3E%3Cg fill='%23ffd45e' fill-opacity='0.16'%3E%3Ccircle cx='34' cy='46' r='15'/%3E%3Ccircle cx='58' cy='38' r='19'/%3E%3Ccircle cx='86' cy='46' r='15'/%3E%3Crect x='24' y='46' width='72' height='15' rx='7.5'/%3E%3Ccircle cx='150' cy='30' r='11'/%3E%3Ccircle cx='168' cy='24' r='14'/%3E%3Ccircle cx='188' cy='30' r='11'/%3E%3Crect x='143' y='30' width='52' height='11' rx='5.5'/%3E%3C/g%3E%3C/svg%3E") bottom center / auto 13vh repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cg fill='%23ffd45e' fill-opacity='0.2'%3E%3Cpath d='M6 20 h48 a12 12 0 0 1 -12 18 h-24 a12 12 0 0 1 -12 -18z'/%3E%3Cellipse cx='30' cy='17' rx='14' ry='8'/%3E%3C/g%3E%3C/svg%3E") 14% 34% / 8.5vh auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23ffd45e' stroke-opacity='0.24' stroke-width='2.6'%3E%3Ccircle cx='22' cy='22' r='17'/%3E%3Crect x='15' y='15' width='14' height='14'/%3E%3C/g%3E%3C/svg%3E") 84% 26% / 5.4vh auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cg fill='%23ffd45e' fill-opacity='0.2'%3E%3Cpath d='M6 20 h48 a12 12 0 0 1 -12 18 h-24 a12 12 0 0 1 -12 -18z'/%3E%3Cellipse cx='30' cy='17' rx='14' ry='8'/%3E%3C/g%3E%3C/svg%3E") 72% 72% / 6.5vh auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23ffd45e' stroke-opacity='0.24' stroke-width='2.6'%3E%3Ccircle cx='22' cy='22' r='17'/%3E%3Crect x='15' y='15' width='14' height='14'/%3E%3C/g%3E%3C/svg%3E") 24% 78% / 4.6vh auto no-repeat,
+    radial-gradient(130% 66% at 50% -8%, rgba(255, 205, 90, 0.36) 0%, rgba(255, 150, 40, 0.12) 42%, transparent 68%),
+    radial-gradient(80% 52% at 106% 104%, rgba(255, 175, 60, 0.24) 0%, transparent 62%),
+    radial-gradient(75% 48% at -6% 100%, rgba(255, 95, 60, 0.20) 0%, transparent 62%);
+}
+
+/* ---------- 飘金粉：密、亮、带光晕，边飘边闪 ---------- */
+body::after {
+  content: ''; position: fixed; left: 0; right: 0; top: -20%; bottom: -20%;
+  pointer-events: none; z-index: -1; opacity: 1;
+  background-image:
+    radial-gradient(0.95vh 0.95vh at 37.1% 42.1%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.8vh 0.8vh at 28.1% 34.0%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.45vh 0.45vh at 73.0% 15.2%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.55vh 0.55vh at 59.7% 73.7%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.65vh 0.65vh at 9.8% 2.9%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.65vh 0.65vh at 93.2% 44.1%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.65vh 0.65vh at 67.5% 29.0%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.8vh 0.8vh at 25.9% 77.9%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.95vh 0.95vh at 79.3% 68.1%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.45vh 0.45vh at 60.7% 86.5%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.45vh 0.45vh at 87.7% 91.8%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.8vh 0.8vh at 42.3% 28.5%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.55vh 0.55vh at 91.0% 95.5%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.45vh 0.45vh at 83.7% 27.7%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.95vh 0.95vh at 54.6% 43.9%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.95vh 0.95vh at 12.2% 40.7%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.8vh 0.8vh at 28.8% 48.1%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.8vh 0.8vh at 52.9% 87.7%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.65vh 0.65vh at 44.5% 58.7%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.45vh 0.45vh at 57.6% 62.1%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.65vh 0.65vh at 46.3% 93.7%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.55vh 0.55vh at 80.8% 25.2%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.55vh 0.55vh at 22.8% 95.7%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.95vh 0.95vh at 5.5% 45.5%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.8vh 0.8vh at 35.2% 52.8%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.45vh 0.45vh at 44.3% 4.7%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.45vh 0.45vh at 44.4% 52.4%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.95vh 0.95vh at 32.3% 82.9%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.8vh 0.8vh at 92.2% 88.2%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.55vh 0.55vh at 10.9% 66.7%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.95vh 0.95vh at 56.5% 90.1%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.55vh 0.55vh at 58.1% 12.7%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.8vh 0.8vh at 60.1% 67.6%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.95vh 0.95vh at 78.8% 6.5%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.95vh 0.95vh at 54.5% 39.7%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.8vh 0.8vh at 97.2% 31.8%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.45vh 0.45vh at 26.0% 7.6%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(0.8vh 0.8vh at 96.1% 92.6%, rgba(255,250,214,1) 0%, rgba(255,214,120,0.75) 34%, rgba(255,190,80,0.22) 62%, transparent 76%),
+    radial-gradient(2.6vh 2.6vh at 76.3% 45.0%, rgba(255,220,130,0.20) 0%, rgba(255,200,100,0.08) 55%, transparent 72%),
+    radial-gradient(2.6vh 2.6vh at 69.5% 36.6%, rgba(255,220,130,0.20) 0%, rgba(255,200,100,0.08) 55%, transparent 72%),
+    radial-gradient(2.6vh 2.6vh at 14.5% 74.2%, rgba(255,220,130,0.20) 0%, rgba(255,200,100,0.08) 55%, transparent 72%),
+    radial-gradient(2.6vh 2.6vh at 47.4% 57.5%, rgba(255,220,130,0.20) 0%, rgba(255,200,100,0.08) 55%, transparent 72%),
+    radial-gradient(2.6vh 2.6vh at 58.7% 38.3%, rgba(255,220,130,0.20) 0%, rgba(255,200,100,0.08) 55%, transparent 72%);
+  background-repeat: no-repeat;
+  animation: festDrift 20s linear infinite, festTwinkle 3.2s ease-in-out infinite alternate;
+}
+@keyframes festDrift { from { transform: translateY(0); } to { transform: translateY(-16%); } }
+@keyframes festTwinkle { from { opacity: 0.72; } to { opacity: 1; } }
+
+/* ---------- 装饰容器 ---------- */
+.fest { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+
+/* 顶部灯笼串：四只小灯笼，高低错落、轻轻摆动 */
+.fest-row i {
+  position: absolute; top: 0; width: 5.8vh; height: 9.7vh;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 100%22%3E%3Cg%3E%3Crect x=%2229%22 y=%220%22 width=%222%22 height=%226%22 fill=%22%23ffd45e%22/%3E%3Crect x=%2219%22 y=%225%22 width=%2222%22 height=%225%22 rx=%222%22 fill=%22%23ffd45e%22/%3E%3Crect x=%2222%22 y=%2210%22 width=%2216%22 height=%223%22 fill=%22%23b97a10%22/%3E%3Cellipse cx=%2230%22 cy=%2241%22 rx=%2227%22 ry=%2229%22 fill=%22%23d81f24%22/%3E%3Cellipse cx=%2230%22 cy=%2236%22 rx=%2219%22 ry=%2220%22 fill=%22%23f0433f%22 opacity=%220.55%22/%3E%3Cellipse cx=%2230%22 cy=%2241%22 rx=%2218%22 ry=%2229%22 fill=%22none%22 stroke=%22%23ffd45e%22 stroke-opacity=%220.5%22 stroke-width=%221%22/%3E%3Cellipse cx=%2230%22 cy=%2241%22 rx=%229%22 ry=%2229%22 fill=%22none%22 stroke=%22%23ffd45e%22 stroke-opacity=%220.42%22 stroke-width=%221%22/%3E%3Cellipse cx=%2230%22 cy=%2241%22 rx=%2227%22 ry=%2229%22 fill=%22none%22 stroke=%22%23ffd45e%22 stroke-width=%221.5%22/%3E%3Cellipse cx=%2220%22 cy=%2231%22 rx=%225.5%22 ry=%229%22 fill=%22%23ffffff%22 fill-opacity=%220.22%22/%3E%3Crect x=%2222%22 y=%2270%22 width=%2216%22 height=%223%22 fill=%22%23b97a10%22/%3E%3Crect x=%2219%22 y=%2273%22 width=%2222%22 height=%225%22 rx=%222%22 fill=%22%23ffd45e%22/%3E%3Ccircle cx=%2230%22 cy=%2281.5%22 r=%222.3%22 fill=%22%23ffd45e%22/%3E%3Cg stroke=%22%23ffd45e%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-opacity=%220.95%22 fill=%22none%22%3E%3Cpath d=%22M25.8 84 L24.8 95%22/%3E%3Cpath d=%22M28.6 84 L28.2 98%22/%3E%3Cpath d=%22M31.4 84 L31.8 98%22/%3E%3Cpath d=%22M34.2 84 L35.2 95%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") top center / contain no-repeat;
+  transform-origin: 50% 0; filter: drop-shadow(0 0.4vh 1vh rgba(0, 0, 0, 0.45));
+}
+.fest-row i:nth-child(1) { left: 24%; top: -0.6vh; animation: festSway 4.6s ease-in-out infinite; }
+.fest-row i:nth-child(2) { left: 37%; top: -1.2vh; width: 4.6vh; height: 7.7vh; opacity: 0.9; animation: festSway 5.4s ease-in-out infinite reverse; }
+.fest-row i:nth-child(3) { left: 62%; top: -1.2vh; width: 4.6vh; height: 7.7vh; opacity: 0.9; animation: festSway 5.1s ease-in-out infinite; }
+.fest-row i:nth-child(4) { left: 75%; top: -0.6vh; animation: festSway 4.9s ease-in-out infinite reverse; }
+@keyframes festSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+/* 羊年斗方：左下 / 右下两角 */
+.fest-doufang {
+  position: absolute; bottom: 3vh; width: 15vh; height: 15vh; opacity: 0.86;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='rotate(45 50 50)'%3E%3Crect x='13' y='13' width='74' height='74' rx='5' fill='%23c8161c' stroke='%23ffd45e' stroke-width='3'/%3E%3Crect x='19.5' y='19.5' width='61' height='61' rx='3' fill='none' stroke='%23ffd45e' stroke-width='1.2' stroke-opacity='0.65'/%3E%3C/g%3E%3Ctext x='50' y='67' font-size='44' text-anchor='middle' fill='%23ffd45e' font-family='STKaiti,KaiTi,Kaiti SC,Songti SC,Noto Serif CJK SC,serif' font-weight='700'%3E%E7%BE%8A%3C/text%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0.6vh 1.4vh rgba(0, 0, 0, 0.5));
+}
+.fest-doufang.l { left: 2.2vw; transform: rotate(-6deg); }
+.fest-doufang.r { right: 2.2vw; transform: rotate(6deg); }
+
+/* 烟花：光芒四射 + 循环绽放 */
+.fest-fw {
+  position: absolute; width: 22vh; height: 22vh; border-radius: 50%; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 214, 110, 0) 0deg 5deg, rgba(255, 214, 110, 0.85) 5deg 6.6deg, rgba(255, 214, 110, 0) 6.6deg 12deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 8%, #000 26%, #000 58%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 8%, #000 26%, #000 58%, transparent 72%);
+  animation: festBloom 6.5s ease-out infinite;
+}
+.fest-fw.f1 { left: 8%; top: 20%; animation-delay: 0s; }
+.fest-fw.f2 { right: 10%; top: 30%; width: 17vh; height: 17vh; animation-delay: 2.2s;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 120, 110, 0) 0deg 5deg, rgba(255, 130, 120, 0.8) 5deg 6.6deg, rgba(255, 120, 110, 0) 6.6deg 12deg); }
+.fest-fw.f3 { left: 44%; top: 62%; width: 15vh; height: 15vh; animation-delay: 4.1s; }
+@keyframes festBloom {
+  0% { transform: scale(0.25); opacity: 0; }
+  12% { opacity: 0.9; }
+  70% { opacity: 0.35; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+/* 手机端：斗方、烟花小一点，别抢内容的戏 */
+@media (max-width: 700px) {
+  .fest-doufang { width: 11vh; height: 11vh; bottom: 1.5vh; opacity: 0.72; }
+  .fest-fw { width: 16vh; height: 16vh; }
+  .fest-fw.f2 { width: 13vh; height: 13vh; }
+  .fest-fw.f3 { width: 11vh; height: 11vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after, .fest-row i, .fest-fw { animation: none; }
+  .fest-fw { opacity: 0.25; }
+}

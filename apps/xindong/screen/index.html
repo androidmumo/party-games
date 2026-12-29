@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>芯动三关 · 经营闪电战 · 大屏</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237d1116'/%3E%3Crect x='5' y='3' width='6' height='10' rx='1.5' fill='%23ffd45e'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/party/game/xindong/screen/screen.css?v=2" />
+<link rel="stylesheet" href="/shared/venue.css?v=2" />
+<link rel="stylesheet" href="/party/stage/screen/rules.css?v=10" />
+<link rel="stylesheet" href="/shared/screen-draw.css?v=10" />
+</head>
+<body data-game="xindong">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="stage">
+  <header class="top">
+    <div class="brand">
+      <h1>芯动三关</h1>
+    </div>
+    <div class="clock">
+      <div class="round" id="roundNo">等待开始</div>
+      <div class="count" id="count">—</div>
+    </div>
+    <div class="nums">
+      <div><span class="k">入场</span><b id="joined">0</b></div>
+      <div><span class="k">本题已答</span><b id="answered">0</b></div>
+      <div><span class="k">题号</span><b id="qno">—</b></div>
+    </div>
+  </header>
+
+  <section class="mid">
+    <div class="qbox" id="qbox">
+      <div class="qwrap hide" id="qwrap">
+        <div class="part" id="partName">—</div>
+        <div class="qtext" id="qtext">—</div>
+        <div class="opts" id="opts"></div>
+      </div>
+      <div class="ended hide" id="endedBox">
+        <div class="endedTitle">闯关结束</div>
+        <div class="endedSub" id="endedSub"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="panel board">
+      <h2>积分榜 <small>积分 · 答题率</small></h2>
+      <ol id="topList"></ol>
+    </div>
+    <div class="panel stats">
+      <h2>每题正确率</h2>
+      <div id="statBars" class="statbars"></div>
+    </div>
+  </section>
+</div>
+
+<script src="/shared/venue-mode.js?v=1"></script>
+<script src="/shared/award-rules.js?v=10"></script>
+<script src="/shared/screen-draw.js?v=10"></script>
+<script src="/vendor/qrcode.js"></script>
+<script src="/party/stage/screen/rules.js?v=11"></script>
+<script src="/party/game/xindong/screen/screen.js?v=10"></script>
+<script src="/shared/screen-audio.js?v=10"></script>
+<script src="/shared/fullscreen.js"></script>
+</body>
+</html>

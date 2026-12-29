@@ -1,0 +1,79 @@
+/* 手机入场券与比赛界面 */
+* { box-sizing:border-box }
+html, body { margin:0; min-height:100%; background:#51091b; color:#fff3da; font:16px/1.55 system-ui,"PingFang SC",sans-serif }
+body { min-height:100svh; background:radial-gradient(ellipse at 50% 0%,#c32a2b,transparent 68%),linear-gradient(155deg,#951323,#450719); --gold:#ffdc91; --dim:#ffdbb8 }
+.wrap { position:relative; width:min(100%,500px); margin:auto; padding: max(20px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom)) }
+.mast { display:flex; align-items:center; justify-content:space-between; color:#ffe5ac; font-size:14px; letter-spacing:.16em; margin:6px 0 22px }
+.mast span,.mast a { color:inherit; text-decoration:none; letter-spacing:.05em }
+.mast a { padding:6px 0 }
+.ticket,#join { border-radius:22px; overflow:hidden; background:#fff7e7; color:#4b2019; box-shadow:0 16px 42px #2c000d55; text-align:left }
+.cover,#join h1 { background:url(/shared/bloom.svg) no-repeat right -58px top -20px / 184px,linear-gradient(115deg,#801027,#cf2d22 80%); color:#fff1c8; border:1px solid #ffc77d80; border-radius:22px 22px 0 0; padding:24px 20px; text-align:left }
+.cover h1,#join h1 { font:800 clamp(25px,7.4vw,36px)/1.22 "Songti SC","STSong",serif; letter-spacing:.035em; margin:0; text-shadow:0 2px 3px #59041b55 }
+.cover h1 { margin:14px 0 10px }
+.cover p { max-width:62%; font-size:14px; line-height:1.6; margin:0 }
+#phase { display:flex; align-items:center; gap:8px; font-size:14px; letter-spacing:.1em }
+#phase:before { content:""; width:8px; height:8px; background:#ffdb85; border-radius:50%; box-shadow:0 0 0 4px #ffdf8326 }
+#entry,#join { padding:22px }
+#join h1 { margin:-22px -22px 20px; padding:36px 20px; background-size:154px,cover; background-position:right -38px center,center }
+#join .lead { margin:0 0 22px; font-size:16px; color:#5c2824; text-align:left }
+#join .lead b { color:#ac1820 }
+#join .hint,#entry p,.gifts p { font-size:13px; color:#795449; text-align:center; margin:12px 0 0 }
+#join #joinMsg,#entry #message { color:#ab1421 }
+#entry p:empty,#join p:empty,#rule:empty,#play :is(#playHint,#countStatus,#qtext,#msg):empty { display:none }
+summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center }
+summary::-webkit-details-marker { display:none }
+#identity small,.gifts b { color:#a42020 }
+#identity[open] small { display:none }
+#identity[open] summary { margin-bottom:14px }
+.field,#join .field { display:flex; align-items:center; gap:12px; border:1px solid #e6d0b4; background:#fffdf7; border-radius:12px; padding:0 14px; margin:10px 0 0 }
+.field:focus-within,#join .field:focus-within { border-color:#af2427; box-shadow:0 0 0 2px #af24271c }
+.field span,#join .field span { color:#6a3426; width:auto; white-space:nowrap; font-size:15px }
+.field input,#join .field input { flex:1; min-width:0; border:0; outline:none; background:none; padding:14px 0; font-size:16px; color:#34130f }
+.field input::placeholder,#join .field input::placeholder { color:#947b70 }
+button.primary,#join button.primary { width:100%; border:0; border-radius:13px; background:linear-gradient(115deg,#ffedb4,#ffc161); color:#68131a; min-height:54px; font:700 18px system-ui; cursor:pointer }
+#entry button,#join button.primary { background:linear-gradient(115deg,#d73323,#a11226); color:#fff7e4; margin-top:20px; box-shadow:0 4px 0 #7a1019 }
+button:active:not(:disabled) { transform:translateY(2px) }
+#entry button:disabled { opacity:.65; cursor:default }
+.gifts { padding:18px 22px; border-top:1px dashed #d4b692; position:relative }
+.gifts:before,.gifts:after { content:""; position:absolute; top:-9px; left:-9px; background:#700e1e; width:18px; height:18px; border-radius:50% }
+.gifts:after { left:auto; right:-9px }
+.gifts summary { font-weight:700 }
+.gifts b { font-size:14px }
+.gifts b:after { content:" ＋" }
+.gifts[open] b:after { content:" −" }
+.gifts ul { list-style:none; margin:12px 0 0; padding:0 }
+.gifts li { display:flex; justify-content:space-between; gap:10px; padding:7px 0; font-size:14px; overflow-wrap:anywhere }
+.gifts li span { white-space:nowrap; color:#a42020 }
+.footnote,#interlude { font-size:13px; color:#ffe1be; text-align:center; margin:20px 0 }
+#play .hdr { background:#46041470; padding:12px 16px; border:1px solid #ffdc992e; border-radius:16px }
+#play .roundline { margin:18px 0 8px; font-weight:600; color:#fff0d1 }
+#play .timer { height:7px; background:#38041988; border-radius:9px }
+#play .timer i { background:linear-gradient(90deg,#ff943d,#ffe6a4) }
+#play .opt,#play .choice,#play .qbtn { border-radius:14px; min-height:48px }
+#play .award { background:#fff1cd; color:#6b2215; padding:17px; border-radius:16px; text-align:center }
+#play .award h3,#play .award p { color:inherit; overflow-wrap:anywhere }
+#partyOutcome { text-align:center; font-size:18px; font-weight:700; color:#ffdf94; margin:20px 0 10px }
+a#partyNext:not([hidden]) { display:block; text-align:center; border-radius:14px; padding:13px; color:#58131b; background:#ffe3a4; text-decoration:none; font-weight:700 }
+body.finished :is(.timer,#shakeBtn,#motion,#playHint,#prompt,#play>.choices,#peek,#betBox) { display:none }
+@media(max-width:370px){ .wrap { padding-inline:12px } .cover { background-size:160px,cover } #entry,#join { padding:16px } #join h1 { margin:-16px -16px 16px } }
+.field[hidden] { display:none }
+#join .gifts { margin:20px -22px -22px }
+#play .timer.low i { background:#ff6657 }
+#play .opt:not(:disabled):active,#play .choice:not(:disabled):active { outline:3px solid #fff3ce }
+body:has(#play:not(.hide)) .mast { display:none }
+@media(max-width:370px){ #join .gifts { margin:18px -16px -16px } }
+
+/* 羊年入场券 */
+.cover,#join h1 { position:relative }
+.cover h1,#join h1 { padding-right:clamp(70px,21vw,100px) }
+.cover:after,#join h1:after { content:""; position:absolute; pointer-events:none; right:3%; top:50%; transform:translateY(-50%) rotate(7deg); width:clamp(58px,18vw,88px); aspect-ratio:12/11; background:center/contain no-repeat url(/shared/ram.svg) }
+.cover:after { width:28% }
+body.practicing #play :is(#pRank,.timer,#prompt,.choices,#peek,#betBox,#msg,#qtext,#opts,#waitBox) {display:none}
+#myResult {display:flex;justify-content:space-around;gap:6px;margin:18px 0;padding:16px 8px;text-align:center;background:#460c20aa;border:1px solid #ffcd8755;border-radius:16px;color:#ffe2c0;font-size:13px}
+#myResult b {display:block;font-size:clamp(17px,5vw,22px);color:#ffdf97;line-height:1.6}
+#countCue {flex-shrink:0;color:#ffde90;padding:2px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
+#countCue.final {background:#fff2c5;color:#aa1425}
+@media(prefers-reduced-motion:no-preference) {
+  #countCue.final {animation:cueBeat 1s ease-out infinite}
+  @keyframes cueBeat {0%{transform:scale(1.12)}50%,100%{transform:scale(1)}}
+}

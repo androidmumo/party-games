@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#3a0507" />
+<title>三分之二平均数</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237d1116'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='%23ffd45e'%3E%C2%BD%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/party/game/avg23/style.css" />
+<link rel="stylesheet" href="/shared/guest.css?v=6" />
+<link rel="stylesheet" href="/shared/practice.css?v=1" />
+</head>
+<body>
+<main class="wrap">
+  <div class="mast">2027　羊年大吉 <a href="/party/">大厅 ↗</a></div>
+  <!-- 入场 -->
+  <section id="join" class="screen">
+    <h1>三分之二平均数</h1>
+    <p class="lead">选 0–100 的整数，猜平均数的 2/3</p>
+    <label class="field" id="codeField"><span>工号</span><input id="code" maxlength="16" placeholder="输入工号" autocomplete="off" /></label>
+    <button id="joinBtn" class="primary">确认入场</button>
+    <p class="hint" id="joinMsg"></p>
+    <details class="gifts" id="gifts" hidden>
+      <summary>本场奖品 <b id="quantity"></b></summary>
+      <ul id="prizes"></ul>
+      <p id="awardRule"></p>
+    </details>
+  </section>
+
+  <!-- 游戏 -->
+  <section id="play" class="screen hide">
+    <header class="hdr">
+      <div class="who"><b id="pName">—</b><span id="pTable"></span></div>
+      <div class="stat"><b id="pScore">0</b><span class="unit">分</span><span id="pRank" class="tag">—</span></div>
+    </header>
+
+    <div class="roundline"><span id="roundNo">等待开始</span><span id="phaseTag"></span></div>
+    <div class="timer"><i id="timerBar"></i></div>
+
+    <!-- 提交阶段 -->
+    <div id="pickBox">
+      <div class="bignum" id="bigNum">50</div>
+      <input id="slider" class="slider" type="range" min="0" max="100" step="1" value="50" />
+      <div class="quickrow">
+        <button class="qbtn" data-set="0">0</button>
+        <button class="qbtn" data-set="25">25</button>
+        <button class="qbtn" data-set="33">33</button>
+        <button class="qbtn" data-set="50">50</button>
+        <button class="qbtn" data-set="67">67</button>
+      </div>
+      <button id="submitBtn" class="primary">提交</button>
+      <p class="hint" id="pickHint">提交后锁定</p>
+    </div>
+
+    <div id="waitBox" class="waitbox hide">
+      <div class="bigpick" id="myPickBig">—</div>
+      <div class="waittxt" id="waitTxt">已提交，等揭晓…</div>
+    </div>
+
+    <div id="resultBox" class="resultbox hide"></div>
+    <div id="award" class="award hide"></div>
+  </section>
+  <a id="partyNext" href="/party/" hidden>返回大厅 →</a>
+</main>
+<script src="/shared/award-rules.js?v=2"></script>
+<script src="/shared/party.js?v=9"></script>
+<script src="/shared/player-requests.js?v=1"></script>
+<script src="/shared/practice.js?v=1"></script>
+<script src="/party/game/avg23/app.js?v=10"></script>
+</body>
+</html>

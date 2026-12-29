@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#070b12" />
+<title>少数派生存</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23070b12'/%3E%3Ccircle cx='5' cy='8' r='2.4' fill='%234dd4ac'/%3E%3Ccircle cx='11' cy='8' r='2.4' fill='%23ff5d73'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/party/game/minority/style.css" />
+<link rel="stylesheet" href="/shared/guest.css?v=6" />
+<link rel="stylesheet" href="/shared/practice.css?v=1" />
+</head>
+<body>
+<main class="wrap">
+  <div class="mast">2027　羊年大吉 <a href="/party/">大厅 ↗</a></div>
+  <!-- 入场 -->
+  <section id="join" class="screen">
+    <h1>少数派生存</h1>
+    <p class="lead">选 A 或 B。少数派得分，多数派 −1 命</p>
+    <label class="field" id="codeField"><span>工号</span><input id="code" maxlength="16" placeholder="输入工号" autocomplete="off" /></label>
+    <button id="joinBtn" class="primary">确认入场</button>
+    <p class="hint" id="joinMsg"></p>
+    <details class="gifts" id="gifts" hidden>
+      <summary>本场奖品 <b id="quantity"></b></summary>
+      <ul id="prizes"></ul>
+      <p id="awardRule"></p>
+    </details>
+  </section>
+
+  <!-- 游戏 -->
+  <section id="play" class="screen hide">
+    <header class="hdr">
+      <div class="who"><b id="pName">—</b><span id="pDept"></span></div>
+      <div class="stat"><b id="pScore">0</b><span class="unit">分</span><span id="pTag" class="tag alive">存活</span></div>
+    </header>
+
+    <div class="roundline">
+      <span id="roundNo">等待开始</span>
+      <span id="roundMeta"></span>
+    </div>
+    <div class="timer"><i id="timerBar"></i></div>
+
+    <h2 id="prompt">—</h2>
+
+    <div class="choices">
+      <button id="btnA" class="choice a" type="button"><b>A</b><span id="labelA">—</span></button>
+      <button id="btnB" class="choice b" type="button"><b>B</b><span id="labelB">—</span></button>
+    </div>
+
+    <div id="msg" class="msg"></div>
+    <div id="peek" class="peek hide"></div>
+    <div id="award" class="award hide"></div>
+
+    <div id="betBox" class="betbox hide">
+      <p>猜少数派 · 猜中 +1 币，2 币复活</p>
+      <div class="choices">
+        <button id="betA" class="choice a small" type="button">押 A</button>
+        <button id="betB" class="choice b small" type="button">押 B</button>
+      </div>
+      <p class="hint" id="coinsHint"></p>
+    </div>
+
+    <div id="resultBox" class="resultbox hide"></div>
+  </section>
+  <a id="partyNext" href="/party/" hidden>返回大厅 →</a>
+</main>
+<script src="/shared/award-rules.js?v=2"></script>
+<script src="/shared/party.js?v=9"></script>
+<script src="/shared/player-requests.js?v=1"></script>
+<script src="/shared/practice.js?v=1"></script>
+<script src="/party/game/minority/app.js?v=10"></script>
+</body>
+</html>

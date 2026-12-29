@@ -1,0 +1,16 @@
+services:
+  party:
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+    environment:
+      STAGE_KEY: ${STAGE_KEY:?请先设置主持台口令}
+    ports:
+      - "127.0.0.1:${PARTY_PORT:-3000}:3000"
+    volumes:
+      - party-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  party-data:

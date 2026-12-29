@@ -1,0 +1,17 @@
+{
+  "name": "party-games",
+  "version": "0.1.0",
+  "private": true,
+  "description": "年会互动小游戏，含主持台、大屏和手机端",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node scripts/party-test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "qrcode-generator": "1.4.4"
+  }
+}

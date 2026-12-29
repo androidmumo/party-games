@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#3a0507" />
+<title>芯动三关 · 经营闪电战</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237d1116'/%3E%3Crect x='5' y='3' width='6' height='10' rx='1.5' fill='%23ffd45e'/%3E%3Crect x='6.4' y='1.6' width='3.2' height='1.6' rx='0.6' fill='%23ffd45e'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/party/game/xindong/style.css" />
+<link rel="stylesheet" href="/shared/guest.css?v=6" />
+<link rel="stylesheet" href="/shared/practice.css?v=1" />
+</head>
+<body>
+<main class="wrap">
+  <div class="mast">2027　羊年大吉 <a href="/party/">大厅 ↗</a></div>
+  <!-- 入场 -->
+  <section id="join" class="screen">
+    <h1>芯动三关</h1>
+    <p class="lead">答对 +10 分，速度加分 0–5</p>
+    <label class="field" id="codeField"><span>工号</span><input id="code" maxlength="16" placeholder="输入工号" autocomplete="off" /></label>
+    <button id="joinBtn" class="primary">确认入场</button>
+    <p class="hint" id="joinMsg"></p>
+    <details class="gifts" id="gifts" hidden>
+      <summary>本场奖品 <b id="quantity"></b></summary>
+      <ul id="prizes"></ul>
+      <p id="awardRule"></p>
+    </details>
+  </section>
+
+  <!-- 游戏 -->
+  <section id="play" class="screen hide">
+    <header class="hdr">
+      <div class="who"><b id="pName">—</b><span id="pDept"></span></div>
+      <div class="stat"><b id="pScore">0</b><span class="unit">分</span><span id="pRank" class="tag">—</span></div>
+    </header>
+
+    <div class="roundline"><span id="roundNo">等待开始</span><span id="partName"></span></div>
+    <div class="timer"><i id="timerBar"></i></div>
+
+    <h2 id="qtext">—</h2>
+    <div id="opts" class="opts"></div>
+
+    <div id="msg" class="msg"></div>
+    <div id="result" class="resultbox hide"></div>
+    <div id="award" class="award hide"></div>
+  </section>
+  <a id="partyNext" href="/party/" hidden>返回大厅 →</a>
+</main>
+<script src="/shared/award-rules.js?v=2"></script>
+<script src="/shared/party.js?v=9"></script>
+<script src="/shared/player-requests.js?v=1"></script>
+<script src="/shared/practice.js?v=1"></script>
+<script src="/party/game/xindong/app.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* 大屏只呈现当前游戏。开赛后将空间还给题目、倒计时和榜单。 */
+html,body { background:#48081b; color:#fff2d9 }
+body { background:radial-gradient(ellipse at 51% -10%,#d83b25 0%,#961226 48%,#47071a 97%); --gold:#ffde92; --gold-deep:#ffd789; --dim:#ffdfbf }
+body:before,body:after { content:""; position:fixed; width:76vh; height:76vh; background:center/contain no-repeat url(/shared/bloom.svg); opacity:.26; pointer-events:none }
+body:before { left:-39vh; top:8vh }
+body:after { right:-39vh; top:8vh }
+.top { padding:0 2vw; border-bottom:1px solid #ffdf9c42; min-height:10vh }
+.brand h1 { color:#fff1ca; text-shadow:none }
+.top .nums b { font-variant-numeric:tabular-nums }
+.bottom > div { border:1px solid #ffda8d4a; background:#380817b8; border-radius:1.6vh }
+.bottom h2 { color:#ffd792 }

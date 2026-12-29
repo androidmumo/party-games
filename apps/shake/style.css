@@ -1,0 +1,191 @@
+:root {
+  --bg0: #2a0507;
+  --bg1: #7d1116;
+  --fg: #fff2d8;
+  --dim: #e3b894;
+  --line: #8c2a25;
+  --gold: #ffd45e;
+  --jade: #3fd6a4;
+  --warn: #ffb347;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+
+html, body {
+  margin: 0; min-height: 100%;
+  background: radial-gradient(circle at 50% 0%, var(--bg1) 0%, #4a0a0d 45%, var(--bg0) 100%);
+  color: var(--fg);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+.wrap { position: relative; z-index: 1; width: min(560px, 100%); margin: 0 auto; padding: 16px 14px 24px; }
+.hide { display: none !important; }
+
+h1 {
+  margin: 8px 0 10px; font-size: 28px; letter-spacing: 0.08em; color: var(--gold);
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  text-shadow: 0 0 16px rgba(255, 170, 40, 0.6);
+}
+.lead { color: #f2d6bb; font-size: 14px; line-height: 1.6; margin: 0 0 18px; }
+.lead b { color: var(--gold); }
+
+.field { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.field span { width: 52px; flex: none; color: var(--dim); font-size: 13px; }
+.field input {
+  flex: 1; min-width: 0; font: inherit; font-size: 16px; touch-action: manipulation; padding: 12px; border-radius: 12px;
+  border: 1px solid var(--line); background: rgba(0, 0, 0, 0.35); color: var(--fg); outline: none;
+}
+.field input:focus { border-color: var(--gold); }
+
+button.primary {
+  width: 100%; margin-top: 10px; font: inherit; font-weight: 700; font-size: 17px; letter-spacing: 0.16em;
+  padding: 15px; border-radius: 14px; border: 1px solid rgba(255, 212, 94, 0.7);
+  background: linear-gradient(180deg, rgba(255, 212, 94, 0.26), rgba(255, 170, 40, 0.14));
+  color: #fff3cf; cursor: pointer;
+}
+button.primary:disabled { opacity: 0.45; }
+.hint { color: var(--dim); font-size: 12.5px; margin-top: 12px; }
+
+.hdr { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.who b { font-size: 15.5px; }
+.who span { color: var(--dim); font-size: 12.5px; margin-left: 6px; }
+.stat { display: flex; align-items: baseline; gap: 4px; }
+.stat b { font-size: 20px; font-variant-numeric: tabular-nums; color: var(--gold); }
+.stat .unit { color: var(--dim); font-size: 12px; margin-right: 6px; }
+.tag { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255, 212, 94, 0.45); color: var(--gold); }
+
+.roundline { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--dim); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.timer { height: 5px; border-radius: 999px; background: rgba(0, 0, 0, 0.4); overflow: hidden; margin-bottom: 16px; }
+.timer i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--gold), var(--warn)); transition: width 0.12s linear; }
+.timer.low i { background: #ff7a5c; }
+
+.award { margin-top: 14px; padding: 16px; border-radius: 14px; border: 1px solid rgba(255, 212, 94, 0.55); background: rgba(255, 212, 94, 0.12); }
+.award h3 { margin: 0 0 6px; font-size: 17px; color: var(--gold); }
+.award p { margin: 0; font-size: 13.5px; color: #f4dcc0; }
+
+/* 试摇和正式计次共用同一枚羊年徽章。 */
+#play [hidden] { display: none; }
+
+#play .roundline {
+  align-items: center;
+  margin-bottom: 10px;
+  padding-inline: 4px;
+}
+
+#play #phaseTag { color: #fff2d0; font-size: 17px; }
+#play #timeLeft { color: #ffe0a3; }
+#play[data-shake-phase="ready"] #timeLeft { font-size: 24px; line-height: 1; }
+
+.shakebox {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 16px 12px 20px;
+  border: 1px solid #ffd38748;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 42%, #ad3036, #681024 76%);
+  box-shadow: inset 0 0 0 4px #ffd48a0e, 0 10px 28px #40041045;
+  text-align: center;
+}
+
+.shakebox::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 18% 0 0;
+  background: url("/shared/bloom.svg") center / min(92%, 390px) auto no-repeat;
+  opacity: .48;
+  pointer-events: none;
+}
+
+#motion {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 14px;
+  border: 1px solid #ffe8b5;
+  border-radius: 14px;
+  background: linear-gradient(140deg, #fff0d0, #ffc76e);
+  box-shadow: 0 4px 0 #732b17;
+  color: #541318;
+  font: 750 17px/1.25 system-ui, "PingFang SC", sans-serif;
+  cursor: pointer;
+}
+#motion:disabled { opacity: .8; cursor: default; }
+
+#playHint, #countStatus {
+  margin: 0;
+  color: #ffdfb6;
+  font-size: 13px;
+}
+
+.shakebtn {
+  --medal: clamp(194px, min(70vw, 37svh), 300px);
+  position: relative;
+  display: grid;
+  width: min(100%, var(--medal));
+  aspect-ratio: 1;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  border: 2px solid #ffe294;
+  border-radius: 50%;
+  padding: 11%;
+  color: #671725;
+  background:
+    radial-gradient(circle at 48% 34%, #fff0ba 0 54%, #edac43 80%, #ca6c26 100%);
+  box-shadow: inset 0 0 0 5px #b66029, inset 0 0 0 8px #ffdb85, 0 7px 0 #73232b,
+    0 14px 27px #4606188c;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.shakebtn:disabled { opacity: .76; cursor: default; }
+.sheep-badge { display: grid; place-items: center; width: min(47vw, 158px); }
+.sheep-badge img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 5px 0 #8e3c2240);
+  pointer-events: none;
+}
+.shakebtn-label {
+  padding: 3px 13px 4px;
+  border: 1px solid #84301f66;
+  border-radius: 99px;
+  background: #fff1c4;
+  font: 750 13px/1.25 system-ui, "PingFang SC", sans-serif;
+}
+
+.shake-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  color: #ffe0b1;
+  font-size: 14px;
+}
+.shake-score b {
+  color: #fff1cf;
+  font-size: clamp(27px, 8vw, 38px);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 「已恢复进度」提示 ---------- */
+.toast {
+  position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 60;
+  background: rgba(24, 5, 5, 0.94); border: 1px solid var(--gold); color: var(--gold);
+  padding: 9px 16px; border-radius: 999px; font-size: 14px; line-height: 1.4;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); max-width: 88vw; text-align: center;
+  animation: toastIn 0.25s ease-out;
+}
+.toast.out { opacity: 0; transition: opacity 0.35s; }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
